@@ -1,4 +1,4 @@
-# OllamaRAG-Agent — RAG 100% local avec LangChain + Ollama
+# EnterpriseRAG-Ollama — RAG 100% local avec LangChain + Ollama
 
 Pipeline RAG (Retrieval-Augmented Generation) de bout en bout sur une base
 de connaissance markdown d'entreprise, construit avec **LangChain** et un
@@ -10,6 +10,11 @@ portée rapidement sur n'importe quelle plateforme cloud : la logique du
 pipeline (chargement, découpage, indexation, retrieval, génération, agent)
 est isolée du provider LLM et de l'environnement d'exécution, avec typage
 strict et gestion d'erreurs explicite.
+
+> 🔒 **Zéro fuite de données** — le LLM et les embeddings tournent en local
+> via Ollama : aucun document, aucune requête n'est envoyée à un tiers.
+> Argument clé pour tout contexte où la confidentialité des données métier
+> (RH, sécurité, déploiement) est critique.
 
 ## Architecture
 
