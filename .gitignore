@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+
+# Vector store (regenerated locally with --rebuild-index)
+data/chroma_db/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
