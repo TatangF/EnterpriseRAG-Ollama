@@ -66,7 +66,7 @@ class KnowledgeBaseTool:
         except RAGSystemError as exc:
             logger.error("Erreur métier lors de l'appel de l'outil %s : %s", self.name, exc)
             return ToolOutput(success=False, content="", error=str(exc))
-        except Exception as exc:  # garde-fou ultime : l'agent ne doit jamais crasher
+        except Exception as exc:  # garde-fou  : l'agent ne doit jamais crasher
             logger.exception("Erreur inattendue dans l'outil %s", self.name)
             return ToolOutput(success=False, content="", error=f"Erreur inattendue : {exc}")
 

@@ -80,8 +80,8 @@ class RAGPipeline:
                 {"context": lambda x: x["context"], "question": lambda x: x["question"]}
                 | self.prompt
                 | self.llm
-                | StrOutputParser()
-            )
+                | StrOutputParser() 
+            ) # # Pipeline LCEL principal de génération de la réponse.
         )
 
     def query(self, rag_query: RAGQuery) -> RAGResponse:

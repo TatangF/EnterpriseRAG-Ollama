@@ -12,7 +12,7 @@ fully decoupled from the LLM provider and the runtime environment, with
 strict typing and explicit error handling throughout.
 
 > **Zero data leakage.** Both the LLM and the embedding model run locally
-> through Ollama — no document and no query is ever sent to a third party.
+> through Ollama  no document and no query is ever sent to a third party.
 > This is a key differentiator for any context where confidentiality of
 > business data (HR, security, regulated environments) is a hard
 > requirement.
@@ -35,8 +35,8 @@ rag_system/
 
 ### Design decisions
 
-- **Strict Pydantic typing.** Every boundary of the pipeline — query,
-  response, source document, configuration — is a validated Pydantic
+- **Strict Pydantic typing.** Every boundary of the pipeline  query,
+  response, source document, configuration  is a validated Pydantic
   model, not a plain dict. This removes an entire class of runtime errors
   and makes the pipeline's contracts explicit and self-documenting.
 - **Robust exception handling.** A dedicated business-exception hierarchy
@@ -48,7 +48,7 @@ rag_system/
 - **Extensible agent architecture.** RAG is encapsulated as a `Tool` with
   a typed input/output contract. Adding a second tool (web search, an
   internal API call, a database lookup) does not require touching the
-  agent's routing logic — the abstraction was designed for that from the
+  agent's routing logic  the abstraction was designed for that from the
   start.
 - **Fully open-source and local.** LLM and embeddings run through Ollama
   (`llama3.2` + `nomic-embed-text`), with Chroma as the local vector
@@ -117,15 +117,15 @@ supported), then relaunch with `--rebuild-index`.
 
 ## Example walkthrough
 
-**1. Pipeline startup** — the vector store is either loaded from disk or
+**1. Pipeline startup**  the vector store is either loaded from disk or
 built from scratch, followed by the interactive question loop:
 
 ![Pipeline startup](docs/screenshots/01_lancement.png)
 
 **2. A classic pitfall: hallucination from a stale vector store**
 
-If `data/chroma_db/` already contains an index — inherited from a
-previous run, or shipped by mistake inside a delivered archive —
+If `data/chroma_db/` already contains an index  inherited from a
+previous run, or shipped by mistake inside a delivered archive 
 `main.py` will reload it as-is instead of re-indexing
 `data/knowledge_base/`. In that case the LLM answers without the correct
 context and **hallucinates a generic response**, disconnected from the
@@ -181,7 +181,7 @@ sources, and answers with the exact information from the knowledge base:
   local inference than on a hosted API where autoscaling absorbs load.
 - Add a startup integrity check that compares the `chroma_db` index
   fingerprint against the current `knowledge_base` content hash, and
-  refuses to serve — or forces a rebuild — if they diverge. This turns
+  refuses to serve  or forces a rebuild  if they diverge. This turns
   the stale-index hallucination failure mode documented above from a
   silent bug into a hard, visible error.
 - Add structured observability: retrieval latency, generation latency,
@@ -201,8 +201,7 @@ sources, and answers with the exact information from the knowledge base:
 
 ## License
 
-This project is distributed under the MIT License — see
-[LICENSE](LICENSE).
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ## Author
 
