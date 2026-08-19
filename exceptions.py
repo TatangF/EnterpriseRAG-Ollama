@@ -8,6 +8,8 @@ explicite et robuste à travers tout le pipeline RAG.
 
 class RAGSystemError(Exception):
     """Exception de base pour toutes les erreurs du système RAG."""
+    def __init__(self, message="Une erreur critique est survenue dans le système RAG."): # Remplacer souf par self
+        super().__init__(message)
 
 
 class KnowledgeBaseError(RAGSystemError):
